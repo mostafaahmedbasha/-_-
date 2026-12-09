@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم في المنيو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="top">
+  <h1>⚙️ لوحة التحكم في المنيو</h1>
+  <div class="actions">
+    <button id="btnDownload" class="primary">⬇ تنزيل التحديث</button>
+    <button id="btnReset" class="ghost">رجوع للمنيو الحالي</button>
+  </div>
+</div>
+
+<p class="hint">عدّل الأسماء والأسعار، اضغط على الصورة عشان ترفع صورة جديدة، وقفل "متاح" لو الصنف خلص. السعر الفاضي = "اسأل عن السعر".
+بعد ما تخلص اضغط <b>تنزيل التحديث</b> وارفع الملفات على الاستضافة مكان القديمة (التفاصيل في README).</p>
+
+<main id="list"></main>
+
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

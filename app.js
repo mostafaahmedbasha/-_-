@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 
 // تسطيح المنيو لقايمة واحدة، وكل صنف ياخد رقم (id)
 const P = [];
-MENU.forEach(sec => sec.items.forEach(it => P.push({
+MENU.forEach(sec => sec.items.forEach(it => it.hidden || P.push({
   cat: sec.category,
   emoji: it.emoji || sec.emoji || '🍽️',
   name: it.name,
