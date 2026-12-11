@@ -260,7 +260,7 @@ const MENU = [
       },
       {
         "name": "تكساس",
-        "price": 10,
+        "price": 11,
         "emoji": "🌶️"
       }
     ]
