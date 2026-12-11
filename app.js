@@ -19,6 +19,7 @@ MENU.forEach(sec => sec.items.forEach(it => it.hidden || P.push({
 const cart = [];
 let cat = 'الكل';
 let picking = null; // الصنف اللي بيتختار له دلوقتي
+let revealObserver = null;
 
 const total = () => cart.reduce((t, l) => t + (P[l.id].price || 0) * l.qty, 0);
 const count = () => cart.reduce((a, l) => a + l.qty, 0);
@@ -30,11 +31,17 @@ const optText = l => Object.entries(l.opts).map(([g, v]) => `${OPTION_GROUPS[g].
 function initStatic() {
   document.title = `${CONFIG.name} | ${CONFIG.owner}`;
   $('#logo').src = CONFIG.logo;
+  $('#logo').onload = () => $('#logoFallback').style.display = 'none';
+  $('#logo').onerror = () => {
+    $('#logo').style.display = 'none';
+    $('#logoFallback').style.display = 'grid';
+  };
   $('#shopName').textContent = CONFIG.name;
   $('#owner').textContent = CONFIG.owner;
   $('#subtitle').textContent = CONFIG.subtitle;
   $('#tagline').textContent = CONFIG.tagline;
   $('#phones').innerHTML = CONFIG.phones.map(p => `<a href="tel:${p}">${p}</a>`).join('·');
+  document.body.classList.remove('loading');
 }
 
 function picHTML(p) {
@@ -61,7 +68,31 @@ function draw() {
       <button class="add" data-add="${i}">أضف +</button></div></div></div>`;
   });
   $('#menu').innerHTML = html;
+  revealOnScroll();
   drawCart();
+}
+
+function revealOnScroll() {
+  const targets = $('#menu').querySelectorAll('.card, .sec');
+  if (revealObserver) revealObserver.disconnect();
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  revealObserver = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -36px 0px', threshold: 0.08 });
+
+  targets.forEach((el, index) => {
+    el.classList.add('scroll-reveal');
+    el.style.setProperty('--reveal-delay', `${(index % 5) * 45}ms`);
+    revealObserver.observe(el);
+  });
 }
 
 function drawCart() {
@@ -168,6 +199,19 @@ document.addEventListener('input', e => {
 
 $('#bar').onclick = () => $('#cart').classList.add('open');
 $('.close').onclick = () => $('#cart').classList.remove('open');
+
+[$('#cart'), $('#picker')].forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  $('#cart').classList.remove('open');
+  $('#picker').classList.remove('open');
+  picking = null;
+});
 
 function message() {
   const lines = [];

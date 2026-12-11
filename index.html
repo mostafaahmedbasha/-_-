@@ -4,16 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الشيف</title>
+<meta name="theme-color" content="#17120d">
+<meta name="description" content="اطلب من منيو مطعم الشيف للمشويات والكريبات">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="loading">
-<header >
-  <img class="logo " id="logo" alt="الشيف">
-  <h1 id="shopName"></h1>
-  <div class="owner" id="owner"></div>
-  <p id="subtitle"></p>
-  <div class="tag back" id="tagline"></div>
+<header>
+  <div class="hero-inner">
+    <div class="hero-photo">
+      <span id="logoFallback" aria-hidden="true">👨‍🍳</span>
+      <img class="logo" id="logo" alt="الشيف">
+    </div>
+    <div class="hero-copy">
+      <span class="hero-kicker">أهلاً بيك في مطعم</span>
+      <h1 id="shopName"></h1>
+      <div class="owner" id="owner"></div>
+      <p id="subtitle"></p>
+      <div class="tag" id="tagline"></div>
+      <a class="hero-link" href="#tabs">تصفّح المنيو <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
 </header>
 
 <nav id="tabs"></nav>
@@ -21,6 +32,7 @@
 
 <footer>
   للطلب والحجز: <span id="phones"></span>
+  <div class="credit">الموقع من تصميم وتنفيذ <a href="https://www.linkedin.com/in/%D9%85%D8%B5%D8%B7%D9%81%D9%8A-%D8%A7%D8%AD%D9%85%D8%AF-7a029239a" target="_blank" rel="noopener noreferrer">مصطفى أحمد</a></div>
 </footer>
 
 <button id="bar"></button>

@@ -49,37 +49,37 @@ const MENU = [
       {
         "name": "كريب زنجر مدخن",
         "price": 100,
-        "image": "images/new-zinger-smoked.jpg"
+        "image": "images/item-mxj56xq6au4.jpg"
       },
       {
         "name": "كريب صدور مشوي",
         "price": 100,
-        "image": "images/new-grilled-breast.jpg"
+        "image": "images/food-kebab.jpg"
       },
       {
         "name": "كريب كوردن بلو",
         "price": 80,
-        "image": "images/new-cordon-bleu.jpg"
+        "image": "images/food-fried-chicken.jpg"
       },
       {
         "name": "كريب لسوعة",
         "price": 100,
-        "image": "images/new-lasoaa.jpg"
+        "image": "images/item-mxj58pzgga7.jpg"
       },
       {
         "name": "زنجر على برجر",
         "price": 100,
-        "image": "images/new-zinger-burger.jpg"
+        "image": "images/food-chicken-sandwich.jpg"
       },
       {
         "name": "كريب ولعة",
         "price": 100,
-        "image": "images/new-wala.jpg"
+        "image": "images/item-mxj56xq6au4.jpg"
       },
       {
         "name": "زنجر على هوت دوج",
         "price": 100,
-        "image": "images/new-zinger-hotdog.jpg"
+        "image": "images/item-mxj56xq6au4.jpg"
       }
     ]
   },
@@ -98,7 +98,7 @@ const MENU = [
       {
         "name": "فاهيتا فراخ",
         "price": 85,
-        "image": "images/chicken-fajita.jpg",
+        "image": "images/food-shawarma.jpg",
         "emoji": "🌮"
       },
       {
@@ -110,17 +110,17 @@ const MENU = [
       {
         "name": "بانيه (حجم صغير)",
         "price": 65,
-        "image": "images/chicken-pane.jpg"
+        "image": "images/food-fried-chicken.jpg"
       },
       {
         "name": "بانيه (حجم كبير)",
         "price": 75,
-        "image": "images/chicken-pane.jpg"
+        "image": "images/food-fried-chicken.jpg"
       },
       {
         "name": "كريسبي",
         "price": 65,
-        "image": "images/chicken-crispy.jpg",
+        "image": "images/food-fried-chicken.jpg",
         "emoji": "🍗"
       },
       {
@@ -138,7 +138,7 @@ const MENU = [
       {
         "name": "ميكس فراخ",
         "price": 120,
-        "image": "images/chicken-mix.jpg"
+        "image": "images/food-grill-platter.jpg"
       }
     ]
   },
@@ -152,36 +152,36 @@ const MENU = [
       {
         "name": "شاورما لحم",
         "price": 100,
-        "image": "images/meat-shawarma.jpg"
+        "image": "images/food-shawarma.jpg"
       },
       {
         "name": "فاهيتا لحم",
         "price": 105,
-        "image": "images/meat-fajita.jpg",
+        "image": "images/food-grilled-meat.jpg",
         "emoji": "🌮"
       },
       {
         "name": "سجق",
         "price": 65,
-        "image": "images/meat-sausage.jpg",
+        "image": "images/food-grill-platter.jpg",
         "emoji": "🌯"
       },
       {
         "name": "كفتة",
         "price": 65,
-        "image": "images/meat-kofta.jpg",
+        "image": "images/food-kebab.jpg",
         "emoji": "🥙"
       },
       {
         "name": "هوت دوج",
         "price": 65,
-        "image": "images/meat-hotdog.jpg",
+        "image": "images/item-mxj56xq6au4.jpg",
         "emoji": "🌭"
       },
       {
         "name": "ميكس لحوم",
         "price": 130,
-        "image": "images/meat-mix.jpg"
+        "image": "images/food-grill-platter.jpg"
       }
     ]
   },
@@ -200,42 +200,42 @@ const MENU = [
       {
         "name": "بطاطس جبنة",
         "price": 50,
-        "image": "images/fries-cheese.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🧀"
       },
       {
         "name": "بطاطس بانيه",
         "price": 50,
-        "image": "images/fries-pane.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🍗"
       },
       {
         "name": "بطاطس استربس",
         "price": 55,
-        "image": "images/fries-strips.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🍗"
       },
       {
         "name": "بطاطس هوت دوج",
         "price": 50,
-        "image": "images/fries-hotdog.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🌭"
       },
       {
         "name": "بطاطس سجق",
         "price": 50,
-        "image": "images/fries-sausage.jpg"
+        "image": "images/food-fries.jpg"
       },
       {
         "name": "بطاطس برجر",
         "price": 50,
-        "image": "images/fries-burger.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🍔"
       },
       {
         "name": "بطاطس كفتة",
         "price": 50,
-        "image": "images/fries-kofta.jpg",
+        "image": "images/food-fries.jpg",
         "emoji": "🥙"
       }
     ]
@@ -272,36 +272,36 @@ const MENU = [
       {
         "name": "فرخة مشوية",
         "price": null,
-        "image": "images/grill-chicken.jpg"
+        "image": "images/food-grill-platter.jpg"
       },
       {
         "name": "كيلو كفتة",
         "price": null,
-        "image": "images/grill-kofta-kilo.jpg",
+        "image": "images/food-grilled-meat.jpg",
         "emoji": "🥩"
       },
       {
         "name": "كيلو كبدة",
         "price": null,
-        "image": "images/grill-liver-kilo.jpg",
+        "image": "images/food-grill-platter.jpg",
         "emoji": "🥩"
       },
       {
         "name": "سندوتش كفتة",
         "price": null,
-        "image": "images/grill-kofta-sand.jpg",
+        "image": "images/food-shawarma.jpg",
         "emoji": "🥙"
       },
       {
         "name": "سندوتش كبدة",
         "price": null,
-        "image": "images/grill-liver-sand.jpg",
+        "image": "images/food-shawarma.jpg",
         "emoji": "🥙"
       },
       {
         "name": "سندوتش حواوشي",
         "price": null,
-        "image": "images/grill-hawawshi.jpg",
+        "image": "images/food-grilled-meat.jpg",
         "emoji": "🥙"
       }
     ]
