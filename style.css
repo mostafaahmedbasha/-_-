@@ -1,6 +1,14 @@
-:root{--gold:#091d78;--gold2:#93521a;--bg:#141414;--card:#1e1e1e;--line:#3a3023;--txt:#f5ecd9}
+:root{--gold:#e3b04b;--gold2:#b8872a;--bg:#141414;--card:#1e1e1e;--line:#3a3023;--txt:#f5ecd9}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Cairo,'DejaVu Sans',sans-serif;background:var(--bg);color:var(--txt)}
+body{
+    
+    font-family:Cairo,'DejaVu Sans',sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+/* background-image : url('/images/WhatsApp\ Image\ 2026-12-09\ at\ 6.58.37\ PM.jpeg');
+    background-size :cover;
+    background-position :center; */
+}
 header{text-align:center;padding:36px 16px 26px;background:radial-gradient(circle at 50% 0,#2b2210,#141414 70%);border-bottom:1px solid var(--line)}
 .logo{width:150px;height:150px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;box-shadow:0 0 26px #e3b04b55;margin-bottom:14px;background:#222}
 header h1{font-size:44px;font-weight:900;color:var(--gold);line-height:1.2}
@@ -50,3 +58,16 @@ footer a{color:var(--gold);font-weight:900;text-decoration:none;font-size:20px;l
 .line .item{border-bottom:0;padding-bottom:0}
 .opt{color:var(--gold)}
 .lnote{margin-top:4px;padding:7px 10px;font-size:14px}
+/* body{
+    background-image: url('/images/WhatsApp\ Image\ 2026-12-09\ at\ 6.58.37\ PM.jpeg');
+    background-size: cover;
+    background-position: center;
+} */
+.back{
+
+  
+ background-image: url('/images/WhatsApp\ Image\ 2026-12-09\ at\ 6.58.37\ PM.jpeg');
+    background-size:contain;
+    background-repeat: no-repeat;
+   
+}

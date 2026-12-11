@@ -44,7 +44,7 @@ const MENU = [
       {
         "name": "كريب استربس مدخن",
         "price": 100,
-        "image": "images/new-strips-smoked.jpg"
+        "image": "images/item-mxj56xq6au4.jpg"
       },
       {
         "name": "كريب زنجر مدخن",
@@ -93,18 +93,18 @@ const MENU = [
       {
         "name": "شاورما فراخ",
         "price": 80,
-        "image": "images/chicken-shawarma.jpg"
+        "image": "images/item-mxj59p45vsv.jpg"
       },
       {
         "name": "فاهيتا فراخ",
-        "price": 95,
+        "price": 85,
         "image": "images/chicken-fajita.jpg",
         "emoji": "🌮"
       },
       {
         "name": "شيش",
         "price": 80,
-        "image": "images/chicken-shish.jpg",
+        "image": "images/item-mxj5a6ty8mc.jpg",
         "emoji": "🍗"
       },
       {
@@ -119,20 +119,20 @@ const MENU = [
       },
       {
         "name": "كريسبي",
-        "price": 70,
+        "price": 65,
         "image": "images/chicken-crispy.jpg",
         "emoji": "🍗"
       },
       {
         "name": "زنجر",
-        "price": 80,
-        "image": "images/chicken-zinger.jpg",
+        "price": 75,
+        "image": "images/item-mxj58pzgga7.jpg",
         "emoji": "🍗"
       },
       {
         "name": "استربس",
-        "price": 80,
-        "image": "images/chicken-strips.jpg",
+        "price": 75,
+        "image": "images/item-mxj567pp9u2.jpg",
         "emoji": "🍗"
       },
       {
@@ -195,7 +195,7 @@ const MENU = [
       {
         "name": "بطاطس",
         "price": 40,
-        "image": "images/fries.jpg"
+        "image": "images/item-mxj57oikt0y.jpg"
       },
       {
         "name": "بطاطس جبنة",
