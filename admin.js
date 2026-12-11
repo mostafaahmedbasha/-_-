@@ -1,11 +1,10 @@
-/* admin.js — لوحة التحكم في المنيو.
-   بتقرأ المنيو الحالي من data.js، بتعدّل عليه، وبتنزّل data.js جديد + الصور في ملف zip.
-   الصفحة دي لوحدها مبتغيّرش الموقع الأونلاين: التعديل بيظهر للعملاء بس لما ترفع الملفات. */
+/* admin.js — لوحة التحكم في المنيو والتحديث المباشر على GitHub Pages. */
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const KEY = 'menuAdminDraft_v1';
+const GITHUB_REPO = 'mostafaahmedbasha/-_-';
 
 let menu = clone(MENU);
 let pending = {}; // مسار الصورة -> dataURL (صور اترفعت ولسه متنزلتش)
@@ -168,22 +167,92 @@ function save(name, data, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-$('#btnDownload').onclick = async () => {
+$('#btnDownload').onclick = () => {
   const m = cleanMenu();
   const used = new Set(m.flatMap(s => s.items.map(i => i.image)).filter(Boolean));
   const imgs = Object.entries(pending).filter(([p]) => used.has(p));
   const js = buildDataJs(m);
 
-  if (window.JSZip) {
-    const z = new JSZip();
-    z.file('data.js', js);
-    imgs.forEach(([p, url]) => z.file(p, url.split(',')[1], { base64: true }));
-    save('menu-update.zip', await z.generateAsync({ type: 'blob' }));
-    toast('اتنزّل menu-update.zip — فكّه وارفع محتواه على الاستضافة');
-  } else { // لو مفيش نت لمكتبة الـ zip: ننزّل الملفات واحد واحد
-    save('data.js', js, 'text/javascript');
-    imgs.forEach(([p, url], k) => setTimeout(() => fetch(url).then(r => r.blob()).then(b => save(p.split('/').pop(), b)), 400 * (k + 1)));
-    toast('اتنزّل data.js' + (imgs.length ? ' والصور — حط الصور في فولدر images' : ''));
+  save('data.js', js, 'text/javascript');
+  imgs.forEach(([path, url], index) => setTimeout(() => {
+    const bytes = Uint8Array.from(atob(url.split(',')[1]), char => char.charCodeAt(0));
+    save(path.split('/').pop(), new Blob([bytes], { type: 'image/jpeg' }));
+  }, 400 * (index + 1)));
+  toast('اتنزّل data.js' + (imgs.length ? ' والصور — حط الصور في فولدر images' : ''));
+};
+
+function base64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function githubError(response) {
+  const body = await response.json();
+  throw new Error(body.message || `GitHub رجّع الخطأ ${response.status}`);
+}
+
+async function publishFile(path, content, token, message, allowCreate) {
+  const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+  const url = `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedPath}`;
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  const current = await fetch(url, { headers });
+  let sha;
+  if (current.ok) {
+    sha = (await current.json()).sha;
+  } else if (current.status !== 404 || !allowCreate) {
+    await githubError(current);
+  }
+
+  const response = await fetch(url, {
+    method: 'PUT',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content, ...(sha ? { sha } : {}) })
+  });
+  if (!response.ok) await githubError(response);
+}
+
+$('#btnPublish').onclick = async () => {
+  const tokenInput = $('#githubToken');
+  const token = tokenInput.value.trim();
+  if (!token) {
+    toast('أدخل رمز GitHub للنشر المباشر');
+    tokenInput.focus();
+    return;
+  }
+
+  const m = cleanMenu();
+  const used = new Set(m.flatMap(s => s.items.map(i => i.image)).filter(Boolean));
+  const imgs = Object.entries(pending).filter(([path]) => used.has(path));
+  const button = $('#btnPublish');
+  button.disabled = true;
+
+  try {
+    for (let i = 0; i < imgs.length; i++) {
+      const [path, url] = imgs[i];
+      toast(`جاري رفع الصورة ${i + 1} من ${imgs.length}`);
+      await publishFile(path, url.split(',')[1], token, 'Add menu image', true);
+    }
+
+    toast('جاري نشر بيانات المنيو');
+    await publishFile('data.js', base64(buildDataJs(m)), token, 'Update restaurant menu', false);
+    menu = m;
+    pending = {};
+    localStorage.removeItem(KEY);
+    render();
+    toast('تم النشر على GitHub. قد يستغرق ظهور التعديل للزوار بضع دقائق.');
+  } catch (error) {
+    toast(`فشل النشر: ${error.message}`);
+  } finally {
+    tokenInput.value = '';
+    button.disabled = false;
   }
 };
 

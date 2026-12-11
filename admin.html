@@ -13,20 +13,24 @@
 <div class="top">
   <h1>⚙️ لوحة التحكم في المنيو</h1>
   <div class="actions">
-    <button id="btnDownload" class="primary">⬇ تنزيل التحديث</button>
+    <label class="token-field" for="githubToken">
+      <span>رمز GitHub للنشر</span>
+      <input id="githubToken" type="password" autocomplete="off" placeholder="الصق الرمز هنا">
+    </label>
+    <button id="btnPublish" class="primary">🚀 نشر التعديلات</button>
+    <button id="btnDownload" class="ghost">⬇ تنزيل التحديث</button>
     <button id="btnReset" class="ghost">رجوع للمنيو الحالي</button>
   </div>
 </div>
 
 <p class="hint">عدّل الأسماء والأسعار، اضغط على الصورة عشان ترفع صورة جديدة، وقفل "متاح" لو الصنف خلص. السعر الفاضي = "اسأل عن السعر".
-بعد ما تخلص اضغط <b>تنزيل التحديث</b> وارفع الملفات على الاستضافة مكان القديمة (التفاصيل في README).</p>
+للنشر المباشر أنشئ <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained token</a> للمستودع <b>mostafaahmedbasha/-_-</b> بصلاحية Contents للقراءة والكتابة. الرمز لا يُحفظ. أو استخدم <b>تنزيل التحديث</b> للنشر اليدوي.</p>
 
 <main id="list"></main>
 
 <div id="toast"></div>
 
 <script src="data.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
